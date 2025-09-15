@@ -271,7 +271,7 @@ class BaseConnection extends AddressPairObject
 
   @override
   bool isReceivedRecently(DateTime now) {
-    DateTime? lastTime = _lastSentTime;
+    DateTime? lastTime = _lastReceivedTime;
     if (lastTime == null) {
       return false;
     }
@@ -281,7 +281,7 @@ class BaseConnection extends AddressPairObject
 
   @override
   bool isNotReceivedLongTimeAgo(DateTime now) {
-    DateTime? lastTime = _lastSentTime;
+    DateTime? lastTime = _lastReceivedTime;
     if (lastTime == null) {
       return false;
     }
@@ -343,7 +343,7 @@ class BaseConnection extends AddressPairObject
 
 
 /// Active connection for client
-class ActiveConnection extends BaseConnection {
+class ActiveConnection extends BaseConnection implements Runnable {
   ActiveConnection({super.remote, super.local});
 
   WeakReference<Hub>? _hubRef;
@@ -363,6 +363,7 @@ class ActiveConnection extends BaseConnection {
     /*await */run();
   }
 
+  @override
   Future<void> run() async {
     Duration sleeping = Duration(milliseconds: 1000);
     int expired = 0;

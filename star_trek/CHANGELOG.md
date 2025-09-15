@@ -1,3 +1,7 @@
+## 1.1.2
+
+- Last Received Time.
+
 ## 1.1.1
 
 - Runtime class name.

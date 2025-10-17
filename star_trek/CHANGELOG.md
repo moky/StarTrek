@@ -1,3 +1,7 @@
+## 1.1.3
+
+- ActiveConnection in foreground.
+
 ## 1.1.2
 
 - Last Received Time.

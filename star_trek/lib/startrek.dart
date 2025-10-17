@@ -17,6 +17,7 @@ export 'src/port/gate.dart';
 
 export 'src/socket/channel.dart';
 export 'src/socket/connection.dart';
+export 'src/socket/active.dart';
 export 'src/socket/hub.dart';
 
 export 'src/arrival.dart';

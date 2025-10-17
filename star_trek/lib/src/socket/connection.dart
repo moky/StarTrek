@@ -31,7 +31,6 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import '../fsm/runner.dart';
 import '../net/channel.dart';
 import '../net/connection.dart';
 import '../net/hub.dart';
@@ -337,93 +336,6 @@ class BaseConnection extends AddressPairObject
   @override
   Future<void> resumeState(ConnectionState? current, ConnectionStateMachine ctx, DateTime now) async {
 
-  }
-
-}
-
-
-/// Active connection for client
-class ActiveConnection extends BaseConnection implements Runnable {
-  ActiveConnection({super.remote, super.local});
-
-  WeakReference<Hub>? _hubRef;
-
-  // // private
-  // Hub? get hub => _hubRef?.target;
-
-  @override
-  bool get isClosed => stateMachine == null;
-
-  @override
-  Future<void> start(Hub hub) async {
-    _hubRef = WeakReference(hub);
-    // 1. start state machine
-    await startMachine();
-    // 2. start a background thread to check channel
-    /*await */run();
-  }
-
-  @override
-  Future<void> run() async {
-    Duration sleeping = Duration(milliseconds: 1000);
-    int expired = 0;
-    int lastTime = 0;
-    int interval = 8000;
-    int now;
-    Channel? sock;
-    while (true) {
-      await Runner.sleep(sleeping);
-      if (isClosed) {
-        break;
-      }
-      now = DateTime.now().millisecondsSinceEpoch;
-      try {
-        sock = channel;
-        if (sock == null || sock.isClosed) {
-          // first time to try connecting (lastTime == 0)?
-          // or connection lost, then try to reconnect again.
-          // check time interval for the trying here
-          if (now < lastTime + interval) {
-            continue;
-          } else {
-            // update last connect time
-            lastTime = now;
-          }
-          // get new socket channel via hub
-          Hub? hub = _hubRef?.target;
-          if (hub == null) {
-            assert(false, 'hub not found: $localAddress -> $remoteAddress');
-            break;
-          }
-          // try to open a new socket channel from the hub.
-          // the returned socket channel is opened for connecting,
-          // but maybe failed,
-          // so set an expired time to close it after timeout;
-          // if failed to open a new socket channel,
-          // then extend the time interval for next trying.
-          sock = await openChannel(hub);
-          if (sock != null) {
-            // connect timeout after 2 minutes
-            expired = now + 128000;
-          } else if (interval < 128000) {
-            interval <<= 1;
-          }
-        } else if (sock.isAlive) {
-          // socket channel is normal, reset the time interval here.
-          // this will work when the current connection lost
-          interval = 8000;
-        } else if (0 < expired && expired < now) {
-          // connect timeout
-          await sock.close();
-        }
-      } catch (e) {
-        // print('[Socket] active connection error: $e, $st');
-        var error = IOError(e);
-        await delegate?.onConnectionError(error, this);
-      }
-    }
-    // connection exists
-    print('[Socket] active connection exits: $remoteAddress');
   }
 
 }

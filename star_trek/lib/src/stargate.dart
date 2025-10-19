@@ -72,19 +72,20 @@ class PorterPool extends AddressPairMap<Porter> {
 
 
 abstract class StarGate implements Gate, ConnectionDelegate {
-  StarGate(PorterDelegate keeper) {
-    _delegateRef = WeakReference(keeper);
+  StarGate() {
     _porterPool = createPorterPool();
   }
 
   // protected
   AddressPairMap<Porter> createPorterPool() => PorterPool();
 
-  // delegate for handling porter events
-  PorterDelegate? get delegate => _delegateRef.target;
-
   late final AddressPairMap<Porter> _porterPool;
-  late final WeakReference<PorterDelegate> _delegateRef;
+  WeakReference<PorterDelegate>? _delegateRef;
+
+  // delegate for handling porter events
+  PorterDelegate? get delegate => _delegateRef?.target;
+  set delegate(PorterDelegate? keeper) =>
+      _delegateRef = keeper == null ? null : WeakReference(keeper);
 
   @override
   Future<bool> sendData(Uint8List payload, {required SocketAddress remote, SocketAddress? local}) async {

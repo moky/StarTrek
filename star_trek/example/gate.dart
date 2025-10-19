@@ -5,7 +5,7 @@ import 'package:startrek/startrek.dart';
 
 abstract class BaseGate<H extends Hub>
     extends StarGate {
-  BaseGate(super.keeper);
+  BaseGate();
 
   H? hub;
 
@@ -38,7 +38,7 @@ abstract class BaseGate<H extends Hub>
 
 abstract class AutoGate <H extends Hub>
     extends BaseGate<H> implements Runnable {
-  AutoGate(super.keeper);
+  AutoGate();
 
   final Duration _interval = Duration(milliseconds: 128);
 

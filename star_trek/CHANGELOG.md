@@ -1,3 +1,7 @@
+## 1.1.4
+
+- Delegate setters.
+
 ## 1.1.3
 
 - ActiveConnection in foreground.

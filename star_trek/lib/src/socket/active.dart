@@ -100,6 +100,7 @@ class ActiveConnection extends BaseConnection implements Runnable {
       try {
         Channel? sock = await driver.drive(hub);
         if (sock != null) {
+          logInfo('new socket channel: $sock, $this');
           await setChannel(sock);
         }
       } catch (e, st) {
@@ -144,14 +145,20 @@ class _ConnectionDriver extends AddressPairObject {
   // protected
   Future<Channel?> removeChannel(Channel sock, Hub hub) async {
     if (hub is BaseHub) {
-      assert(false, 'hub error: $hub');
+      // assert(false, 'hub error: $hub');
     } else {
+      assert(false, 'hub error: $hub');
       return null;
     }
     Channel? cached = hub.removeChannel(sock,
       remote: sock.remoteAddress,
       local: sock.localAddress,
     );
+    if (cached != null) {
+      logWarning('remove cached channel: $cached');
+    } else {
+      logWarning('channel removed: $sock');
+    }
     // close removed/error channels
     if (cached == null || identical(cached, sock)) {} else {
       await hub.closeChannel(cached);

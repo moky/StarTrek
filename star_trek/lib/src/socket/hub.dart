@@ -73,19 +73,20 @@ class ConnectionPool extends AddressPairMap<Connection> {
 
 
 abstract class BaseHub implements Hub {
-  BaseHub(ConnectionDelegate gate) {
-    _delegateRef = WeakReference(gate);
+  BaseHub() {
     _connectionPool = createConnectionPool();
   }
 
   // protected
   AddressPairMap<Connection> createConnectionPool() => ConnectionPool();
 
-  // delegate for handling connection events
-  ConnectionDelegate? get delegate => _delegateRef.target;
-
   late final AddressPairMap<Connection> _connectionPool;
-  late final WeakReference<ConnectionDelegate> _delegateRef;
+  WeakReference<ConnectionDelegate>? _delegateRef;
+
+  // delegate for handling connection events
+  ConnectionDelegate? get delegate => _delegateRef?.target;
+  set delegate(ConnectionDelegate? gate) =>
+      _delegateRef = gate == null ? null : WeakReference(gate);
 
   /*  Maximum Segment Size
    *  ~~~~~~~~~~~~~~~~~~~~

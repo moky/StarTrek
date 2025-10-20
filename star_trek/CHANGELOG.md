@@ -1,3 +1,7 @@
+## 1.2.0
+
+- Remove Active Connection.
+
 ## 1.1.4
 
 - Delegate setters.

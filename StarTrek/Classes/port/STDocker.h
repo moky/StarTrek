@@ -44,7 +44,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-typedef NS_ENUM(UInt8, STDockerStatus) {
+typedef NS_ENUM(SInt8, STDockerStatus) {
     STDockerStatusError     = -1,
     STDockerStatusInit      =  0,
     STDockerStatusPreparing =  1,

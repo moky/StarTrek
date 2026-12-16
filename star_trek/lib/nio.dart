@@ -1,4 +1,4 @@
-library startrek;
+library;
 
 export 'src/nio/address.dart';
 export 'src/nio/exception.dart';

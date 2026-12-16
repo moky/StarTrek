@@ -49,6 +49,7 @@ abstract class StarPorter extends AddressPairObject implements Porter {
 
   WeakReference<Connection>? _connectionRef;
   WeakReference<PorterDelegate>? _delegateRef;
+  bool? _closed;  // null: initializing; false: alive; true: closed
 
   // remaining data to be sent
   Departure? _lastOutgo;
@@ -74,8 +75,10 @@ abstract class StarPorter extends AddressPairObject implements Porter {
     Connection? old = _connectionRef?.target;
     if (conn != null) {
       _connectionRef = WeakReference(conn);
-    // } else {
-    //   _connectionRef = null;
+      _closed = false;
+    } else {
+      _connectionRef = null;
+      _closed = true;
     }
     // 2. close old connection
     if (old == null || identical(old, conn)) {} else {
@@ -89,7 +92,7 @@ abstract class StarPorter extends AddressPairObject implements Porter {
 
   @override
   bool get isClosed {
-    if (_connectionRef == null) {
+    if (_closed == null) {
       // initializing
       return false;
     }

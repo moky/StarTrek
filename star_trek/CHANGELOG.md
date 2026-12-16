@@ -1,3 +1,7 @@
+## 1.2.1
+
+- Close connection and docker.
+
 ## 1.2.0
 
 - Remove Active Connection.

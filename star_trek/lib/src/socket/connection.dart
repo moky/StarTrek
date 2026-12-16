@@ -47,6 +47,7 @@ class BaseConnection extends AddressPairObject
   WeakReference<ConnectionDelegate>? _delegateRef;
 
   WeakReference<Channel>? _channelRef;
+  bool? _closed;  // null: initializing; false: alive; true: closed
 
   // active times
   DateTime? _lastSentTime;
@@ -95,8 +96,10 @@ class BaseConnection extends AddressPairObject
     Channel? old = _channelRef?.target;
     if (sock != null) {
       _channelRef = WeakReference(sock);
-    // } else {
-    //   _channelRef = null;
+      _closed = false;
+    } else {
+      _channelRef = null;
+      _closed = true;
     }
     // 2. close old channel
     if (old == null || identical(old, sock)) {} else {
@@ -114,7 +117,7 @@ class BaseConnection extends AddressPairObject
 
   @override
   bool get isClosed {
-    if (_channelRef == null) {
+    if (_closed == null) {
       // initializing
       return false;
     }
@@ -240,8 +243,8 @@ class BaseConnection extends AddressPairObject
 
   @override
   Future<void> tick(DateTime now, Duration elapsed) async {
-    if (_channelRef == null) {
-      // not initialized
+    if (_closed == null) {
+      // not initialized yet
       return;
     }
     // drive state machine forward
@@ -284,8 +287,8 @@ class BaseConnection extends AddressPairObject
     if (lastTime == null) {
       return false;
     }
-    // return now > last + (EXPIRES << 3);
-    return lastTime.add(TimedConnection.EXPIRES * 8).isBefore(now);
+    // return now > last + DEADLINE;
+    return lastTime.add(TimedConnection.DEADLINE).isBefore(now);
   }
 
   //

@@ -116,8 +116,9 @@ abstract interface class ConnectionDelegate {
 ///  Connection with sent/received time
 abstract interface class TimedConnection {
 
-  // ignore: non_constant_identifier_names
-  static Duration EXPIRES = Duration(seconds: 16);
+  // ignore_for_file: non_constant_identifier_names
+  static Duration EXPIRES  = Duration(seconds: 10);
+  static Duration DEADLINE = Duration(seconds: 32);
 
   DateTime? get lastSentTime;
 

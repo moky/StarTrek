@@ -151,7 +151,9 @@ abstract class BaseHub implements Hub {
     //  0. pre-checking
     //
     Connection? conn = getConnection(remote: remote, local: local);
-    if (conn != null) {
+    if (conn == null || conn.isClosed) {
+      assert(conn?.isClosed != true, 'connection closed: $remote -> $local, $conn');
+    } else {
       // check local address
       if (local == null) {
         return conn;

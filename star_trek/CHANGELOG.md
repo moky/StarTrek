@@ -1,3 +1,7 @@
+## 1.2.2
+
+- Replace closed connection.
+
 ## 1.2.1
 
 - Close connection and docker.
